@@ -24,10 +24,11 @@ download_and_unzip() {
     return 0
   fi
 
+  mkdir -p "$target_dir"
   echo "Téléchargement de $zip_name..."
   wget -qO "$zip_name" "$url"
-  echo "Décompression de $zip_name..."
-  unzip -q "$zip_name"
+  echo "Décompression de $zip_name dans $target_dir..."
+  unzip -q -d "$target_dir" "$zip_name"
   rm -f "$zip_name"
 }
 
@@ -58,6 +59,7 @@ process_shapefile_dir() {
     tippecanoe -z11 -Z7 -P --force --maximum-tile-bytes=3000000 \
       --coalesce-densest-as-needed --no-tile-size-limit \
       --no-feature-limit --extend-zooms-if-still-dropping \
+      -b 3 \
       -l "$layer_name" -o "$output_mbtiles" "$output_geojson"
   else
     mapshaper-xl 16gb "$shp_path" \
@@ -66,6 +68,7 @@ process_shapefile_dir() {
       -o "$output_geojson" format=geojson
 
     tippecanoe -z15 -Z12 -P --coalesce-densest-as-needed --force \
+      -b 3 \
       -l "$layer_name" -o "$output_mbtiles" "$output_geojson"
   fi
 
