@@ -1,12 +1,20 @@
 # k-atlas
 
 [![Latest Release](https://img.shields.io/github/v/tag/kalisio/k-atlas?sort=semver&label=latest)](https://github.com/kalisio/k-atlas/releases)
-[![CI](https://github.com/kalisio/k-atlas/actions/workflows/main.yaml/badge.svg)](https://github.com/kalisio/k-atlas/actions/workflows/main.yaml)
-[![Quality Gate Status](https://sonar.portal.kalisio.com/api/project_badges/measure?project=kalisio-k-atlas&metric=alert_status&token=sqb_26db627f06cf37cbf6fbb6aabe617bb2727f15fc)](https://sonar.portal.kalisio.com/dashboard?id=kalisio-k-atlas)
-[![Maintainability Issues](https://sonar.portal.kalisio.com/api/project_badges/measure?project=kalisio-k-atlas&metric=software_quality_maintainability_issues&token=sqb_26db627f06cf37cbf6fbb6aabe617bb2727f15fc)](https://sonar.portal.kalisio.com/dashboard?id=kalisio-k-atlas)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 [Krawler](https://kalisio.github.io/krawler/) based jobs to scrape various data related to administrative entities.
+
+
+> [!IMPORTANT]
+> This job has moved to the [`krawler-ekosystem`](https://github.com/kalisio/krawler-ekosystem) monorepo.
+>
+> Please use and follow the version maintained in [`packages/krawler-atlas`](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-atlas) from now on.
+>
+> This repository is no longer maintained.
+
+
+<details> <summary>Legacy documentation</summary>
 
 ## OSM boundaries
 
@@ -161,10 +169,19 @@ docker run --name bdpr --network=host --rm -e S3_ACCESS_KEY -e S3_SECRET_ACCESS_
 
 Please refer to [contribution section](./CONTRIBUTING.md) for more details.
 
+</details>
+
 ## License
 
 Licensed under the [MIT license](LICENSE).
 
-Copyright (c) 2017-20xx [Kalisio](https://kalisio.com)
+Copyright (c) 2017-present [Kalisio](https://kalisio.com)
 
-[![Kalisio](https://kalisio.github.io/kalisioscope/kalisio/kalisio-logo-black-256x84.png)](https://kalisio.com)
+
+<a href="https://kalisio.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://kalisio.github.io/kalisioscope/kalisio/kalisio-logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://kalisio.github.io/kalisioscope/kalisio/kalisio-logo-light.svg">
+    <img alt="Kalisio" src="https://kalisio.github.io/kalisioscope/kalisio/kalisio-logo-light.svg" height="96">
+  </picture>
+</a>
